@@ -132,3 +132,7 @@ Once prompted, follow the instructions on the web interface.
 -----
 
 Happy SentimentSearching\! 📸🧠💬
+
+## Image metadata check
+
+Photos in `static/` shouldn't carry GPS location data. Run `python3 scripts/check_image_metadata.py` (or `python3 -m unittest discover -s tests`) before adding new images; it lists any image that still has GPS EXIF. To clean one, re-save it without EXIF after applying its orientation, for example with Pillow's `ImageOps.exif_transpose`.
